@@ -1,0 +1,27 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Set the base path for API requests
+RewriteBase /bloodbank/api/
+
+# Handle requests to non-existent files/directories by routing to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?endpoint=$1 [QSA,L]
+
+# Set headers for API responses
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+    Header set Content-Type "application/json; charset=utf-8"
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^\.|composer\.json|composer\.lock|package\.json|package-lock\.json$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
